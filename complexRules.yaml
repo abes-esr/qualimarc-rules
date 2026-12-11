@@ -4389,3 +4389,28 @@ rules:
    #             - operateur: ET
    #               chaine-caracteres: "reproduction"
    #           operateur-booleen: OU
+
+# test fonctionnel SOA-807 - position -1 sur 606$3
+   - id: 990900
+     id-excel: 990900
+     message: "TEST FONCTIONNEL - la derniere autorite liee en 606$3 contient une zone 215$a"
+     priorite: P1
+     type-doc:
+       - A
+     regles:
+       - id: 990901
+         type: presencesouszone
+         zone: '606'
+         souszone: '3'
+         presence: true
+       - id: 990902
+         type: dependance
+         zone: '606'
+         souszone: '3'
+         type-notice-liee: AUTORITE
+         position: -1
+       - id: 990903
+         type: presencesouszone
+         zone: '215'
+         souszone: 'a'
+         presence: true
