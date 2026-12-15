@@ -1138,4 +1138,3 @@ Cette convention s'applique aux règles qui utilisent les champs `position`, `po
 - Exceptions: pour les règles `typedocument` (zone 008) et `positionsouszone`, le champ `position` est en base 1 :
           >> `1` correspond donc au premier caractère de la zone 008 et doit être compris entre 1 et 4 pour `typedocument`
           >> `1` correspond donc à la première position de sous-zone dans une zone `positionsouszone`
-
