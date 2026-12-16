@@ -1,12 +1,12 @@
----
+﻿---
 rules:
 #REGLES VALIDEES AURELIE
-# NOTA IMPORTANT : ID principal (règle complexe) à partir de 5000 puis décliné en dizaine (5010-5020-5030....) 
-# ID secondaire (règles simples qui composent la règle complexe) : reprend l'ID principal, décliné par unité (exemple pour règle complexe 5000 : 5001-5002-5003...)
+# NOTA IMPORTANT : ID principal (rÃ¨gle complexe) Ã  partir de 5000 puis dÃ©clinÃ© en dizaine (5010-5020-5030....) 
+# ID secondaire (rÃ¨gles simples qui composent la rÃ¨gle complexe) : reprend l'ID principal, dÃ©clinÃ© par unitÃ© (exemple pour rÃ¨gle complexe 5000 : 5001-5002-5003...)
 
    - id: 5000
      id-excel: 315
-     message: "Partie composante : vérifier que le titre du document hôte enregistré en 463 est bien le même que celui enregistré en 305$a"
+     message: "Partie composante : vÃ©rifier que le titre du document hÃ´te enregistrÃ© en 463 est bien le mÃªme que celui enregistrÃ© en 305$a"
      priorite: P2
      type-doc:
        - PC
@@ -26,7 +26,7 @@ rules:
 
    - id: 5010
      id-excel: 316
-     message: "Partie composante : vérifier que la date du document hôte enregistrée en 463 est bien la même que celle enregistrée en 305$a"
+     message: "Partie composante : vÃ©rifier que la date du document hÃ´te enregistrÃ©e en 463 est bien la mÃªme que celle enregistrÃ©e en 305$a"
      priorite: P2
      type-doc:
        - PC
@@ -45,7 +45,7 @@ rules:
 
    - id: 5020
      id-excel: 246
-     message: "Zone 328 : si la ressource est bien une thèse (reproduction), une sous-zone $z est obligatoire en début de zone"
+     message: "Zone 328 : si la ressource est bien une thÃ¨se (reproduction), une sous-zone $z est obligatoire en dÃ©but de zone"
      priorite: P1
      type-these:
        - REPRO
@@ -64,7 +64,7 @@ rules:
    
    - id: 5030
      id-excel: 269
-     message: "Enregistrement sonore : puisqu'une note de contenu a été enregistrée en 359$b, des liens doivent être faits en 464$t ou en 500$3 (au moins pour 3 contenus, au-delà c'est facultatif)"
+     message: "Enregistrement sonore : puisqu'une note de contenu a Ã©tÃ© enregistrÃ©e en 359$b, des liens doivent Ãªtre faits en 464$t ou en 500$3 (au moins pour 3 contenus, au-delÃ  c'est facultatif)"
      priorite: P2
      jeux-de-regles:
        - 3  #liens
@@ -93,7 +93,7 @@ rules:
          
    - id: 5040
      id-excel: 272
-     message: "Puisqu'un lien vers une notice de collection a été enregistré en sous-zone 410$0, une mention de collection doit être enregistrée en 225. Utiliser le bon indicateur : 225 0# ou 225 2#"
+     message: "Puisqu'un lien vers une notice de collection a Ã©tÃ© enregistrÃ© en sous-zone 410$0, une mention de collection doit Ãªtre enregistrÃ©e en 225. Utiliser le bon indicateur : 225 0# ou 225 2#"
      priorite: P1
      type-doc:
        -    A
@@ -121,11 +121,11 @@ rules:
 
 
 
-  #exclusion type doc BD (ressources continues) pour cohérence avec consignes et GM / juin 2023 - AFE
-  #exclusion des PC (parties composantes) pour cohérence avec consignes et GM / 06/03/2025 - AFE
+  #exclusion type doc BD (ressources continues) pour cohÃ©rence avec consignes et GM / juin 2023 - AFE
+  #exclusion des PC (parties composantes) pour cohÃ©rence avec consignes et GM / 06/03/2025 - AFE
    - id: 5050
      id-excel: 158
-     message: "Zone 210  obsolète :  à remplacer par une zone 214 (document en main, en sélectionnant les bons indicateurs)"
+     message: "Zone 210  obsolÃ¨te :  Ã  remplacer par une zone 214 (document en main, en sÃ©lectionnant les bons indicateurs)"
      priorite: P1
      type-doc:
        -    A
@@ -150,10 +150,10 @@ rules:
          presence: false
          operateur-booleen: ET
          
-# nov 2024 : suite collectif données et pbmatique liée aux périos, màj de la règle en la passant en recommandation (P2/avancée)                  
+# nov 2024 : suite collectif donnÃ©es et pbmatique liÃ©e aux pÃ©rios, mÃ j de la rÃ¨gle en la passant en recommandation (P2/avancÃ©e)                  
    - id: 5060
      id-excel: 321
-     message: "Puisque un autre type de relation est enregistré en zone 488, une note sur les zones de lien en zone 311 est fortement recommandée pour préciser la nature du lien entre les 2 documents"
+     message: "Puisque un autre type de relation est enregistrÃ© en zone 488, une note sur les zones de lien en zone 311 est fortement recommandÃ©e pour prÃ©ciser la nature du lien entre les 2 documents"
      priorite: P2
      regles:
        - id: 5061
@@ -167,10 +167,10 @@ rules:
          operateur-booleen: ET
          
          
-#règle 5070 : A CONSERVER / DOUBLON OK regle 5020
+#rÃ¨gle 5070 : A CONSERVER / DOUBLON OK regle 5020
    - id: 5070
      id-excel: 99
-     message: "Carte : puisqu'une échelle est enregistrée en zone 123, elle doit aussi être transcrite en zone 206 $a ou $b. Privilégier une zone 206 structurée (indicateur 1 = 0)"
+     message: "Carte : puisqu'une Ã©chelle est enregistrÃ©e en zone 123, elle doit aussi Ãªtre transcrite en zone 206 $a ou $b. PrivilÃ©gier une zone 206 structurÃ©e (indicateur 1 = 0)"
      priorite: P1
      type-doc:
        - K
@@ -201,13 +201,13 @@ rules:
          operateur-booleen: ET
 
 
-#Règle désactivée car NOK + suppose des corrections dans les notices d'autorités qui sont liées
+#RÃ¨gle dÃ©sactivÃ©e car NOK + suppose des corrections dans les notices d'autoritÃ©s qui sont liÃ©es
  #  - id: 5080
  #    id-excel: 445
- #    message: "Zone 700 : les dates en sous-zone $f doivent être sous la forme AAAA-AAAA avec '.' à la place de l'année inconnue et '?' à la suite des années incertaines"
+ #    message: "Zone 700 : les dates en sous-zone $f doivent Ãªtre sous la forme AAAA-AAAA avec '.' Ã  la place de l'annÃ©e inconnue et '?' Ã  la suite des annÃ©es incertaines"
  #    priorite: P1
  #   jeux-de-regles:
- # #     - 7  #responsabilités
+ # #     - 7  #responsabilitÃ©s
     # #regles:
      # # - id: 5081
       # #  type: nombrecaractere
@@ -227,7 +227,7 @@ rules:
 
    - id: 5090
      id-excel: 268
-     message: "Zone 345 : s'il s'agit bien d'un EAN enregistré en $b, ce numéro a maintenant sa place en zone 073"
+     message: "Zone 345 : s'il s'agit bien d'un EAN enregistrÃ© en $b, ce numÃ©ro a maintenant sa place en zone 073"
      priorite: P2
      regles:
        - id: 5091
@@ -251,7 +251,7 @@ rules:
      message: "Zone 106 : si la ressource est bien un manuscrit, la valeur attendue en sous-zone $a est 'h'"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      type-doc:
        - F
      regles:
@@ -272,7 +272,7 @@ rules:
 
    - id: 6010
      id-excel: 408
-     message: "Zone 106 : puisque la mention 'braille' est déclarée en zone d'indexation 608, la sous-zone 106$a peut être précisée (valeur 'f'). Voir autorité en zone 608"
+     message: "Zone 106 : puisque la mention 'braille' est dÃ©clarÃ©e en zone d'indexation 608, la sous-zone 106$a peut Ãªtre prÃ©cisÃ©e (valeur 'f'). Voir autoritÃ© en zone 608"
      priorite: P2
      jeux-de-regles:
        - 1  #1XX
@@ -314,7 +314,7 @@ rules:
 
    - id: 6020
      id-excel: 306
-     message: "Zone 456 : puique la ressource est une thèse originelle, la notice liée doit être celle décrivant la reproduction et doit donc contenir une sous-zone 328$z. Corriger la notice liée ou utiliser une autre zone que la zone 456."
+     message: "Zone 456 : puique la ressource est une thÃ¨se originelle, la notice liÃ©e doit Ãªtre celle dÃ©crivant la reproduction et doit donc contenir une sous-zone 328$z. Corriger la notice liÃ©e ou utiliser une autre zone que la zone 456."
      priorite: P2
      type-these:
        - SOUTENANCE
@@ -338,7 +338,7 @@ rules:
 
    - id: 6030
      id-excel: 278
-     message: "Zone 412 : dans la notice du document source indiqué en $0, le lien réciproque en 413 est absent ou erroné. Ajouter ou corriger le lien vers cet extrait ou tiré-à-part."
+     message: "Zone 412 : dans la notice du document source indiquÃ© en $0, le lien rÃ©ciproque en 413 est absent ou erronÃ©. Ajouter ou corriger le lien vers cet extrait ou tirÃ©-Ã -part."
      priorite: P1
      jeux-de-regles:
        - 3  #liens
@@ -374,7 +374,7 @@ rules:
          
    - id: 6040
      id-excel: 280
-     message: "Zone 413 : dans la notice de l'extrait ou du tiré-à-part indiqué en $0, le lien réciproque en 412 est absent ou erroné. Ajouter ou corriger vers ce document source."
+     message: "Zone 413 : dans la notice de l'extrait ou du tirÃ©-Ã -part indiquÃ© en $0, le lien rÃ©ciproque en 412 est absent ou erronÃ©. Ajouter ou corriger vers ce document source."
      priorite: P1
      jeux-de-regles:
        - 3  #liens
@@ -410,7 +410,7 @@ rules:
 
    - id: 6050
      id-excel: 419
-     message: "Travaux universitaires (soutenance) : le code du système de classification attendu en sous-zone 686$2 est 'TEF'"
+     message: "Travaux universitaires (soutenance) : le code du systÃ¨me de classification attendu en sous-zone 686$2 est 'TEF'"
      priorite: P1
      jeux-de-regles:
        - 2 #6XX
@@ -435,7 +435,7 @@ rules:
 
    - id: 6060
      id-excel: 440
-     message: "Zone 700 : le code fonction doit être 070 pour l'auteur ou co-auteur de la thèse"
+     message: "Zone 700 : le code fonction doit Ãªtre 070 pour l'auteur ou co-auteur de la thÃ¨se"
      priorite: P1
      jeux-de-regles:
        - 7 #7XX
@@ -463,7 +463,7 @@ rules:
      message: "Zone 101 : si la ressource est bien une traduction (indicateur 1=1), la zone 454 est obligatoire"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      regles:
        - id: 6071
          type: indicateur
@@ -480,10 +480,10 @@ rules:
 
    - id: 6080
      id-excel: 34
-     message: "Puisque la ressource n'est pas une traduction (zone 101 avec indicateur 1=0), la (ou les) zone(s) 454 n'ont pas lieu d'être"
+     message: "Puisque la ressource n'est pas une traduction (zone 101 avec indicateur 1=0), la (ou les) zone(s) 454 n'ont pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      regles:
        - id: 6081
          type: indicateur
@@ -500,11 +500,11 @@ rules:
 
    - id: 6090
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la sous-zone 700$4 contenant le code '730 (Traducteur)' n'a pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la sous-zone 700$4 contenant le code '730 (Traducteur)' n'a pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 6091
          type: indicateur
@@ -524,11 +524,11 @@ rules:
 
    - id: 7000
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 701$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 701$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7001
          type: indicateur
@@ -547,11 +547,11 @@ rules:
 
    - id: 7010
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 702$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 702$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7011
          type: indicateur
@@ -571,11 +571,11 @@ rules:
 
    - id: 7020
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la sous-zone(s) 710$4 contenant le code '730 (Traducteur)' n'a pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la sous-zone(s) 710$4 contenant le code '730 (Traducteur)' n'a pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7021
          type: indicateur
@@ -594,11 +594,11 @@ rules:
 
    - id: 7030
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 711$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 711$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7031
          type: indicateur
@@ -618,11 +618,11 @@ rules:
 
    - id: 7040
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 712$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 712$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7041
          type: indicateur
@@ -643,11 +643,11 @@ rules:
 
    - id: 7050
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la sous-zone 720$4 contenant le code '730 (Traducteur)' n'a pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la sous-zone 720$4 contenant le code '730 (Traducteur)' n'a pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7051
          type: indicateur
@@ -668,11 +668,11 @@ rules:
 
    - id: 7060
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 721$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 721$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7061
          type: indicateur
@@ -693,11 +693,11 @@ rules:
    
    - id: 7070
      id-excel: 36
-     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 722$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'être"
+     message: "Zone 101 : puisque la ressource n'est pas une traduction (indicateur 1=0), la (ou les) sous-zone(s) 722$4 contenant le code '730 (Traducteur)' n'ont pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
-       - 7  #responsabilités
+       - 1  #donnÃ©es codÃ©es
+       - 7  #responsabilitÃ©s
      regles:
        - id: 7071
          type: indicateur
@@ -718,7 +718,7 @@ rules:
  
    - id: 7080
      id-excel: 274
-     message: "Zone 410 : puisqu'il s'agit d'une ressource électronique, le lien enregistré en 410$0 doit pointer vers une notice de collection électronique (Od*)"
+     message: "Zone 410 : puisqu'il s'agit d'une ressource Ã©lectronique, le lien enregistrÃ© en 410$0 doit pointer vers une notice de collection Ã©lectronique (Od*)"
      priorite: P1
      type-doc:
        -    O
@@ -750,7 +750,7 @@ rules:
  
    - id: 7090
      id-excel: 695
-     message: "Zone 410 : puisqu'il s'agit d'une monographie imprimée, le lien enregistré en 410$0 doit pointer vers une notice de collection de monographies imprimées (Ad)"
+     message: "Zone 410 : puisqu'il s'agit d'une monographie imprimÃ©e, le lien enregistrÃ© en 410$0 doit pointer vers une notice de collection de monographies imprimÃ©es (Ad)"
      priorite: P1
      type-doc:
        -    A
@@ -783,7 +783,7 @@ rules:
 #correction comme pour 7110 le 20/03/23 
    - id: 7100
      id-excel: 696
-     message: "Zone 461 : puisqu'il s'agit d'une ressource électronique, le lien enregistré en 461$0 doit pointer vers une notice de collection électronique (Od) ou vers une notice de ressource continue électronique (Ob)"
+     message: "Zone 461 : puisqu'il s'agit d'une ressource Ã©lectronique, le lien enregistrÃ© en 461$0 doit pointer vers une notice de collection Ã©lectronique (Od) ou vers une notice de ressource continue Ã©lectronique (Ob)"
      priorite: P1
      type-doc:
        -    O
@@ -826,11 +826,11 @@ rules:
          affichage-etiquette: false
          operateur-booleen: OU
          
-#DESACTIVATION MOMENTANEE / BUG EN PROD !!!!!!!!! URGENT A TRAITER : OK BUG TRAITE LE 20/03/23 >> attention, ne pas utliser strictementdifferent quand opérateur booleen OU sur même zone/souszone !
-# 13/09/24 : màj du message d'erreur en incluant l'exception des monographies en plusieurs volumes
+#DESACTIVATION MOMENTANEE / BUG EN PROD !!!!!!!!! URGENT A TRAITER : OK BUG TRAITE LE 20/03/23 >> attention, ne pas utliser strictementdifferent quand opÃ©rateur booleen OU sur mÃªme zone/souszone !
+# 13/09/24 : mÃ j du message d'erreur en incluant l'exception des monographies en plusieurs volumes
    - id: 7110
      id-excel: 701
-     message: "Zone 461 : puisqu'il s'agit d'une monographie imprimée, le lien enregistré en 461$0 doit pointer vers une notice de collection de monographies imprimées (Ad) ou vers une notice de ressource continue (Ab) - sauf dans le cas particulier de coffrets ou sauf si le document décrit est un des volumes d'une monographie en plusieurs volumes (dans ce dernier cas, la zone 461 ne contient qu'un $t et un $v, sans lien $0 donc"
+     message: "Zone 461 : puisqu'il s'agit d'une monographie imprimÃ©e, le lien enregistrÃ© en 461$0 doit pointer vers une notice de collection de monographies imprimÃ©es (Ad) ou vers une notice de ressource continue (Ab) - sauf dans le cas particulier de coffrets ou sauf si le document dÃ©crit est un des volumes d'une monographie en plusieurs volumes (dans ce dernier cas, la zone 461 ne contient qu'un $t et un $v, sans lien $0 donc"
      priorite: P1
      type-doc:
        -    A
@@ -876,7 +876,7 @@ rules:
 
    - id: 7120
      id-excel: 698
-     message: "Zone 371 : des précisions sur les conditions d'accès à la ressource électronique sont attendues dans une zone 371 avec indicateur 1 = 0"
+     message: "Zone 371 : des prÃ©cisions sur les conditions d'accÃ¨s Ã  la ressource Ã©lectronique sont attendues dans une zone 371 avec indicateur 1 = 0"
      priorite: P2
      type-doc:
        - BD
@@ -893,10 +893,10 @@ rules:
          presence: false
          operateur-booleen: ET
 
-  #exclusion des PC (parties composantes) pour cohérence avec consignes et GM / 06/03/2025 - AFE       
+  #exclusion des PC (parties composantes) pour cohÃ©rence avec consignes et GM / 06/03/2025 - AFE       
    - id: 7130
      id-excel: 179
-     message: "La notice ne peut pas comporter à la fois une zone 210 et une zone 214 : supprimer la zone 210 au profit de la/les zone(s) 214"
+     message: "La notice ne peut pas comporter Ã  la fois une zone 210 et une zone 214 : supprimer la zone 210 au profit de la/les zone(s) 214"
      priorite: P1
      type-doc:
        -  A
@@ -922,15 +922,15 @@ rules:
          operateur-booleen: ET
 
 
-#7140 : complément de la règle github 522 (exclusion des ressources continues imprimées)
+#7140 : complÃ©ment de la rÃ¨gle github 522 (exclusion des ressources continues imprimÃ©es)
    - id:         7140
      id-excel:    113
-     message:     "Zone 135 : si le document décrit n'est pas une ressource continue électronique, la zone 135 doit être supprimée"
+     message:     "Zone 135 : si le document dÃ©crit n'est pas une ressource continue Ã©lectronique, la zone 135 doit Ãªtre supprimÃ©e"
      priorite:    P1
      type-doc:
      -    BD
      jeux-de-regles:
-     - 1  #données codées
+     - 1  #donnÃ©es codÃ©es
      regles:
        - id: 7141
          type: typedocument
@@ -946,10 +946,10 @@ rules:
 
 
 
-#7150 : complément de la règle github 530 (inclusion des ressources continues électroniques)
+#7150 : complÃ©ment de la rÃ¨gle github 530 (inclusion des ressources continues Ã©lectroniques)
    - id:         7150
      id-excel:    510
-     message:     "Ressource continue électronique : si l'accès à cette ressource est direct et public, une zone 856 est obligatoire"
+     message:     "Ressource continue Ã©lectronique : si l'accÃ¨s Ã  cette ressource est direct et public, une zone 856 est obligatoire"
      priorite:    P1
      type-doc:
      -    BD
@@ -968,10 +968,10 @@ rules:
 
 
 
-#7160 : complément de la règle github 525 (inclusion des ressources continues électroniques)
+#7160 : complÃ©ment de la rÃ¨gle github 525 (inclusion des ressources continues Ã©lectroniques)
    - id:         7160
      id-excel:    212
-     message:     "Zone 230  : puisque la ressource continue décrite n'est pas électronique, la zone 230 doit être supprimée"
+     message:     "Zone 230  : puisque la ressource continue dÃ©crite n'est pas Ã©lectronique, la zone 230 doit Ãªtre supprimÃ©e"
      priorite:    P1
      type-doc:
      -    BD
@@ -990,10 +990,10 @@ rules:
          presence: true
          operateur-booleen: ET
 
-#désactivation règle 7170 au profit de 25640 et 7970 (exclusion des BD et des $5 données d'exemplaires) le 25/09/23
+#dÃ©sactivation rÃ¨gle 7170 au profit de 25640 et 7970 (exclusion des BD et des $5 donnÃ©es d'exemplaires) le 25/09/23
    # - id:         7170
    #   id-excel:    509
-   #   message:     "Zone 856 : puisque le document décrit n'est pas une ressource électronique, cette zone doit être supprimée"
+   #   message:     "Zone 856 : puisque le document dÃ©crit n'est pas une ressource Ã©lectronique, cette zone doit Ãªtre supprimÃ©e"
    #   priorite:    P1
    #   type-doc:
    #     -  A
@@ -1023,12 +1023,12 @@ rules:
 
    - id:         7180
      id-excel:    702
-     message:     "Zone 110 : puisque la ressource continue décrite est une collection (valeur 'd' en position 2 de la zone 008$a), la valeur enregistrée en 110$a doit être 'b' (collection de monographies)"
+     message:     "Zone 110 : puisque la ressource continue dÃ©crite est une collection (valeur 'd' en position 2 de la zone 008$a), la valeur enregistrÃ©e en 110$a doit Ãªtre 'b' (collection de monographies)"
      priorite:    P1
      type-doc:
        -  BD
      jeux-de-regles:
-     - 1  #données codées
+     - 1  #donnÃ©es codÃ©es
      regles:
        - id: 7181
          type: presencezone
@@ -1076,12 +1076,12 @@ rules:
 
    - id:         7190
      id-excel:    703
-     message:     "Zone 110 : puisque la ressource continue décrite n'est une collection (valeur 'b' en position 2 de la zone 008$a), la valeur enregistrée en 110$a doit être différente de 'b'"
+     message:     "Zone 110 : puisque la ressource continue dÃ©crite n'est une collection (valeur 'b' en position 2 de la zone 008$a), la valeur enregistrÃ©e en 110$a doit Ãªtre diffÃ©rente de 'b'"
      priorite:    P1
      type-doc:
        -  BD
      jeux-de-regles:
-     - 1  #données codées
+     - 1  #donnÃ©es codÃ©es
      regles:
        - id: 7191
          type: presencezone
@@ -1108,7 +1108,7 @@ rules:
 
    - id:         7200
      id-excel:    704
-     message:     "Partie composante : une zone 463 (lien vers le document hôte) doit obligatoirement s'accompagner d'une zone de note 305"
+     message:     "Partie composante : une zone 463 (lien vers le document hÃ´te) doit obligatoirement s'accompagner d'une zone de note 305"
      priorite:    P1
      type-doc:
        -  PC
@@ -1123,10 +1123,10 @@ rules:
          presence: false
          operateur-booleen: ET
 
-# désactivation temporaire règle 7210 pour débugage le 04/07/23 - attente fix Sam 
+# dÃ©sactivation temporaire rÃ¨gle 7210 pour dÃ©bugage le 04/07/23 - attente fix Sam 
    - id: 7210
      id-excel: 320
-     message: "Zone 488 : dans la notice du document lié indiqué en $0, le lien réciproque en 488 est absent ou erroné. Ajouter ou corriger le lien vers cette notice "
+     message: "Zone 488 : dans la notice du document liÃ© indiquÃ© en $0, le lien rÃ©ciproque en 488 est absent ou erronÃ©. Ajouter ou corriger le lien vers cette notice "
      priorite: P1
      jeux-de-regles:
        - 3  #liens
@@ -1151,7 +1151,7 @@ rules:
 
    - id: 7220
      id-excel: 222
-     message: "Partie composante : afin d'indiquer clairement la relation entre la partie composante et le document hôte, la sous-zone 305$a doit toujours commencer par 'In :'"
+     message: "Partie composante : afin d'indiquer clairement la relation entre la partie composante et le document hÃ´te, la sous-zone 305$a doit toujours commencer par 'In :'"
      priorite: P1
      type-doc:
        - PC
@@ -1173,7 +1173,7 @@ rules:
 
    - id: 7230
      id-excel: 4
-     message: "Ressource continue : la zone 011 est obligatoire : faire une demande de numérotation ISSN via Cidemis, et créer une sous-zone 301$a 'Demande de numérotation ISSN en cours'"
+     message: "Ressource continue : la zone 011 est obligatoire : faire une demande de numÃ©rotation ISSN via Cidemis, et crÃ©er une sous-zone 301$a 'Demande de numÃ©rotation ISSN en cours'"
      priorite: P1
      jeux-de-regles:
        - 9  #OXX
@@ -1193,7 +1193,7 @@ rules:
 
    - id:         7240
      id-excel:    10
-     message:     "Zone 017 : le code de référentiel enregistré en 017$2 doit être 'DOI', 'ISAN', 'NIPO', 'SBN' ou 'URN'"
+     message:     "Zone 017 : le code de rÃ©fÃ©rentiel enregistrÃ© en 017$2 doit Ãªtre 'DOI', 'ISAN', 'NIPO', 'SBN' ou 'URN'"
      priorite:    P1
      jeux-de-regles:
      - 9  #0XX
@@ -1224,7 +1224,7 @@ rules:
 
    - id:         7250
      id-excel:    14
-     message:     "Zone 029 :  puisqu'il est indiqué que le document est une thèse d'exercice (328$b), le numéro d'ordre est à enregistrer en sous-zone $e"
+     message:     "Zone 029 :  puisqu'il est indiquÃ© que le document est une thÃ¨se d'exercice (328$b), le numÃ©ro d'ordre est Ã  enregistrer en sous-zone $e"
      priorite:    P1
      type-these:
        -  SOUTENANCE
@@ -1262,7 +1262,7 @@ rules:
 
    - id:         7260
      id-excel:    15
-     message:     "Zone 029 : puisqu'il est indiqué que le document est un mémoire (328$b), le numéro d'ordre est à enregistrer en sous-zone $m"
+     message:     "Zone 029 : puisqu'il est indiquÃ© que le document est un mÃ©moire (328$b), le numÃ©ro d'ordre est Ã  enregistrer en sous-zone $m"
      priorite:    P1
      type-these:
        -  SOUTENANCE
@@ -1293,15 +1293,15 @@ rules:
          souszone: 'b'
          type-de-verification:     CONTIENT
          chaines-caracteres:
-           - chaine-caracteres:    "mémoire"
+           - chaine-caracteres:    "mÃ©moire"
            - operateur:            OU
-             chaine-caracteres:    "Mémoire"
+             chaine-caracteres:    "MÃ©moire"
          operateur-booleen: ET
 
 
    - id: 7270
      id-excel: 18
-     message: "Zone 029 : le numéro national de thèse enregistré en sous-zone $b doit contenir 12 caractères"
+     message: "Zone 029 : le numÃ©ro national de thÃ¨se enregistrÃ© en sous-zone $b doit contenir 12 caractÃ¨res"
      priorite: P1
      jeux-de-regles:
        - 9  #0XX
@@ -1327,7 +1327,7 @@ rules:
 
    - id:         7280
      id-excel:    47
-     message:     "Zone 102 : puisqu'il s'agit d'une thèse de doctorat française (328$b et 029$aFR), la sous-zone $a (Onglet 'Pays') doit comporter un des codes suivants : FR, GP, GF, MQ, YT, NC, RE, PF, PM, SM ou WF"
+     message:     "Zone 102 : puisqu'il s'agit d'une thÃ¨se de doctorat franÃ§aise (328$b et 029$aFR), la sous-zone $a (Onglet 'Pays') doit comporter un des codes suivants : FR, GP, GF, MQ, YT, NC, RE, PF, PM, SM ou WF"
      priorite:    P1
      type-these:
        -  SOUTENANCE
@@ -1383,7 +1383,7 @@ rules:
 
    - id:         7290
      id-excel:   418
-     message:     "Zone 686 : puisqu'il s'agit d'une thèse de doctorat (328$b), une zone 686 est obligatoire"
+     message:     "Zone 686 : puisqu'il s'agit d'une thÃ¨se de doctorat (328$b), une zone 686 est obligatoire"
      priorite:    P1
      type-these:
        -    SOUTENANCE
@@ -1407,7 +1407,7 @@ rules:
 
    - id:         7300
      id-excel:    46
-     message:     "Zone 214 : puisqu'un pays de publication a été renseigné en sous-zone 102$a, la sous-zone 214$a pourrait peut-être être précisée"
+     message:     "Zone 214 : puisqu'un pays de publication a Ã©tÃ© renseignÃ© en sous-zone 102$a, la sous-zone 214$a pourrait peut-Ãªtre Ãªtre prÃ©cisÃ©e"
      priorite:    P2
      jeux-de-regles:
      - 1  #1XX
@@ -1449,10 +1449,10 @@ rules:
 
    - id: 7310
      id-excel: 71
-     message: "Zone 106 : puisque la ressource n'est pas un manuscrit (zone 008 différente de 'Fa'), la valeur attendue en sous-zone $a ne peut pas être 'h'"
+     message: "Zone 106 : puisque la ressource n'est pas un manuscrit (zone 008 diffÃ©rente de 'Fa'), la valeur attendue en sous-zone $a ne peut pas Ãªtre 'h'"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      type-doc:
        -    A
        -    B
@@ -1479,13 +1479,13 @@ rules:
            - chaine-caracteres:    h
          operateur-booleen: ET
 
-#règle 7320 compélment de la 6000 (inclusion des La et Pa)
+#rÃ¨gle 7320 compÃ©lment de la 6000 (inclusion des La et Pa)
    - id: 7320
      id-excel: 70
      message: "Zone 106 : si la ressource est bien de type manuscrit, la valeur attendue en sous-zone $a est 'h'"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      type-doc:
        - K
        - M
@@ -1519,13 +1519,13 @@ rules:
          operateur-booleen: ET
 
 
-#règle 7330 complément de la 7310 (inclusion des La)
+#rÃ¨gle 7330 complÃ©ment de la 7310 (inclusion des La)
    - id: 7330
      id-excel: 71
-     message: "Zone 106 : puisque la ressource n'est pas une partition manuscrite, la valeur attendue en sous-zone $a ne peut pas être 'h'"
+     message: "Zone 106 : puisque la ressource n'est pas une partition manuscrite, la valeur attendue en sous-zone $a ne peut pas Ãªtre 'h'"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      type-doc:
        -    M
      regles:
@@ -1551,13 +1551,13 @@ rules:
          operateur-booleen: ET
 
 
-#règle 7340 complément de la 7310 (inclusion des Pa)
+#rÃ¨gle 7340 complÃ©ment de la 7310 (inclusion des Pa)
    - id: 7340
      id-excel: 71
-     message: "Zone 106 : puisque la ressource n'est pas une carte manuscrite (Pa), la valeur attendue en sous-zone $a ne peut pas être 'h'"
+     message: "Zone 106 : puisque la ressource n'est pas une carte manuscrite (Pa), la valeur attendue en sous-zone $a ne peut pas Ãªtre 'h'"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      type-doc:
        -    K
      regles:
@@ -1584,13 +1584,13 @@ rules:
 
 
 
-#règle 7350 compélment de la 6000 (inclusion des Pa)
+#rÃ¨gle 7350 compÃ©lment de la 6000 (inclusion des Pa)
    - id: 7320
      id-excel: 70
      message: "Zone 106 : si la ressource est bien une carte manuscrite (Pa), la valeur attendue en sous-zone $a est 'h'"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      type-doc:
        - K
      regles:
@@ -1616,13 +1616,13 @@ rules:
          operateur-booleen: ET
 
 
-#règle 7360 compélment de la 6000 (inclusion des La)
+#rÃ¨gle 7360 compÃ©lment de la 6000 (inclusion des La)
    - id: 7360
      id-excel: 70
      message: "Zone 106 : si la ressource est bien une partition manuscrite (La), la valeur attendue en sous-zone $a est 'h'"
      priorite: P1
      jeux-de-regles:
-       - 1  #données codées
+       - 1  #donnÃ©es codÃ©es
      type-doc:
        - M
      regles:
@@ -1650,7 +1650,7 @@ rules:
 
    - id: 7370
      id-excel: 437
-     message: "Zone 700  : la zone est exclusive des zones 710 et 720. Vérifier les mentions de responsabilité afin de déterminer les zones 7XX adéquates"
+     message: "Zone 700  : la zone est exclusive des zones 710 et 720. VÃ©rifier les mentions de responsabilitÃ© afin de dÃ©terminer les zones 7XX adÃ©quates"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1673,7 +1673,7 @@ rules:
 
    - id: 7380
      id-excel: 439
-     message: "Zone 700 : la notice d'autorité liée doit obligatoirement être de type 'Nom de personne' (Tp) : revoir l'indexation"
+     message: "Zone 700 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'Nom de personne' (Tp) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1697,7 +1697,7 @@ rules:
 
    - id: 7390
      id-excel: 448
-     message: "Zone 701 : la notice d'autorité liée doit obligatoirement être de type 'Nom de personne' (Tp) : revoir l'indexation"
+     message: "Zone 701 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'Nom de personne' (Tp) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1721,7 +1721,7 @@ rules:
 
    - id: 7400
      id-excel: 454
-     message: "Zone 702 : la notice d'autorité liée doit obligatoirement être de type 'Nom de personne' (Tp) : revoir l'indexation"
+     message: "Zone 702 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'Nom de personne' (Tp) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1746,7 +1746,7 @@ rules:
 
    - id: 7410
      id-excel: 462
-     message: "Zone 710 : la notice d'autorité liée doit obligatoirement être de type 'Collectivité' (Tb) : revoir l'indexation"
+     message: "Zone 710 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'CollectivitÃ©' (Tb) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1770,7 +1770,7 @@ rules:
 
    - id: 7420
      id-excel: 468
-     message: "Zone 711 : la notice d'autorité liée doit obligatoirement être de type 'Collectivité' (Tb) : revoir l'indexation"
+     message: "Zone 711 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'CollectivitÃ©' (Tb) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1794,7 +1794,7 @@ rules:
 
    - id: 7430
      id-excel: 474
-     message: "Zone 712 : la notice d'autorité liée doit obligatoirement être de type 'Collectivité' (Tb) : revoir l'indexation"
+     message: "Zone 712 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'CollectivitÃ©' (Tb) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1820,7 +1820,7 @@ rules:
 
    - id: 7440
      id-excel: 482
-     message: "Zone 720 : la notice d'autorité liée doit obligatoirement être de type 'Nom de famille' (Ta) : revoir l'indexation"
+     message: "Zone 720 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'Nom de famille' (Ta) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1844,7 +1844,7 @@ rules:
 
    - id: 7450
      id-excel: 487
-     message: "Zone 721 : la notice d'autorité liée doit obligatoirement être de type 'Nom de famille' (Ta) : revoir l'indexation"
+     message: "Zone 721 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'Nom de famille' (Ta) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1868,7 +1868,7 @@ rules:
 
    - id: 7460
      id-excel: 491
-     message: "Zone 722 : la notice d'autorité liée doit obligatoirement être de type 'Nom de famille' (Ta) : revoir l'indexation"
+     message: "Zone 722 : la notice d'autoritÃ© liÃ©e doit obligatoirement Ãªtre de type 'Nom de famille' (Ta) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1893,7 +1893,7 @@ rules:
 
    - id: 7470
      id-excel: 507
-     message: "Zone 700 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 700 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1920,7 +1920,7 @@ rules:
 
    - id: 7480
      id-excel: 507
-     message: "Zone 701 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 701 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1947,7 +1947,7 @@ rules:
  
    - id: 7490
      id-excel: 507
-     message: "Zone 702 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 702 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -1975,7 +1975,7 @@ rules:
 
    - id: 7500
      id-excel: 507
-     message: "Zone 710 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 710 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -2002,7 +2002,7 @@ rules:
 
    - id: 7510
      id-excel: 507
-     message: "Zone 711 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 711 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -2029,7 +2029,7 @@ rules:
  
    - id: 7520
      id-excel: 507
-     message: "Zone 712 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 712 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -2056,7 +2056,7 @@ rules:
 
    - id: 7530
      id-excel: 507
-     message: "Zone 720 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 720 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -2083,7 +2083,7 @@ rules:
 
    - id: 7540
      id-excel: 507
-     message: "Zone 721 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 721 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -2110,7 +2110,7 @@ rules:
  
    - id: 7550
      id-excel: 507
-     message: "Zone 722 : sauf pour de rares cas, les codes de fonction 070 et 340 sont désormais proscrits dans les notices de périodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rédacteurs en chef, directeurs de collection, etc."
+     message: "Zone 722 : sauf pour de rares cas, les codes de fonction 070 et 340 sont dÃ©sormais proscrits dans les notices de pÃ©riodiques. Utiliser le code de fonction 651 pour les directeurs de publication, rÃ©dacteurs en chef, directeurs de collection, etc."
      priorite: P1
      jeux-de-regles:
        - 7  #7XX
@@ -2138,7 +2138,7 @@ rules:
 
    - id: 7560
      id-excel: 708
-     message: "Zone 214 : puisque la date renseignée en sous-zone $d est approximative, incertaine ou issue de sources extérieures à la ressource décrite (date figurant entre crochets), il est obligatoire de justifier cette date dans une zone 306"
+     message: "Zone 214 : puisque la date renseignÃ©e en sous-zone $d est approximative, incertaine ou issue de sources extÃ©rieures Ã  la ressource dÃ©crite (date figurant entre crochets), il est obligatoire de justifier cette date dans une zone 306"
      priorite: P1
      jeux-de-regles:
        - 4  #2XX
@@ -2162,7 +2162,7 @@ rules:
 
    - id: 7570
      id-excel: 283
-     message: "Zone 451 : la notice liée comme 'autre édition sur le même support' ne décrit pas une ressource électronique. Faire le lien vers une notice de ressource électronique ou remplacer par une zone 452 ('autre édition sur un support différent')"
+     message: "Zone 451 : la notice liÃ©e comme 'autre Ã©dition sur le mÃªme support' ne dÃ©crit pas une ressource Ã©lectronique. Faire le lien vers une notice de ressource Ã©lectronique ou remplacer par une zone 452 ('autre Ã©dition sur un support diffÃ©rent')"
      priorite: P1
      type-doc:
        - O
@@ -2189,7 +2189,7 @@ rules:
 
    - id: 7580
      id-excel: 284
-     message: "Zone 451 : la notice liée comme 'autre édition sur le même support' ne décrit pas une ressource imprimée. Faire le lien vers une notice de ressource imprimée ou remplacer par une zone 452 ('autre édition sur un support différent')"
+     message: "Zone 451 : la notice liÃ©e comme 'autre Ã©dition sur le mÃªme support' ne dÃ©crit pas une ressource imprimÃ©e. Faire le lien vers une notice de ressource imprimÃ©e ou remplacer par une zone 452 ('autre Ã©dition sur un support diffÃ©rent')"
      priorite: P1
      type-doc:
        - A
@@ -2216,7 +2216,7 @@ rules:
 
    - id: 7590
      id-excel: 299
-     message: "Zone 455 : puisque la ressource est une reproduction, la notice liée doit contenir un lien réciproque 'Est reproduit comme' dans une zone 456. Corriger la notice liée ou utiliser une autre zone que la zone 455"
+     message: "Zone 455 : puisque la ressource est une reproduction, la notice liÃ©e doit contenir un lien rÃ©ciproque 'Est reproduit comme' dans une zone 456. Corriger la notice liÃ©e ou utiliser une autre zone que la zone 455"
      priorite: P1
      jeux-de-regles:
        - 3  #liens
@@ -2238,7 +2238,7 @@ rules:
          
    - id: 7600
      id-excel: 305
-     message: "Zone 456 : puisque la ressource est un document original, la notice liée doit contenir un lien réciproque 'Reproduction de' dans une zone 455. Corriger la notice liée ou utiliser une autre zone que la zone 456"
+     message: "Zone 456 : puisque la ressource est un document original, la notice liÃ©e doit contenir un lien rÃ©ciproque 'Reproduction de' dans une zone 455. Corriger la notice liÃ©e ou utiliser une autre zone que la zone 456"
      priorite: P1
      jeux-de-regles:
        - 3  #liens
@@ -2263,7 +2263,7 @@ rules:
 
    - id: 7610
      id-excel: 290
-     message: "Zone 452 : la notice liée comme 'autre édition sur un support différent' est aussi une ressource électronique. Faire le lien vers une notice de ressource imprimée ou remplacer par une zone 451 ('autre édition sur un même support')"
+     message: "Zone 452 : la notice liÃ©e comme 'autre Ã©dition sur un support diffÃ©rent' est aussi une ressource Ã©lectronique. Faire le lien vers une notice de ressource imprimÃ©e ou remplacer par une zone 451 ('autre Ã©dition sur un mÃªme support')"
      priorite: P1
      type-doc:
        - O
@@ -2290,7 +2290,7 @@ rules:
 
    - id: 7620
      id-excel: 289
-     message: "Zone 452 : la notice liée comme 'autre édition sur un support différent' est aussi une ressource imprimée. Faire le lien vers une notice de ressource électronique ou remplacer par une zone 451 ('autre édition sur un même support')"
+     message: "Zone 452 : la notice liÃ©e comme 'autre Ã©dition sur un support diffÃ©rent' est aussi une ressource imprimÃ©e. Faire le lien vers une notice de ressource Ã©lectronique ou remplacer par une zone 451 ('autre Ã©dition sur un mÃªme support')"
      priorite: P1
      type-doc:
        - A
@@ -2314,10 +2314,10 @@ rules:
          valeur: A
          affichage-etiquette: false
 
-#ajout de critère d'absence de 200$7 pour éviter les potentiels bilingues
+#ajout de critÃ¨re d'absence de 200$7 pour Ã©viter les potentiels bilingues
    - id: 7630
      id-excel: 139
-     message: "Zone 200 : il doit y avoir autant de titre parallèle déclaré (en sous-zone $d) que de langue de titre parallèle déclarée (en sous-zone $z)"
+     message: "Zone 200 : il doit y avoir autant de titre parallÃ¨le dÃ©clarÃ© (en sous-zone $d) que de langue de titre parallÃ¨le dÃ©clarÃ©e (en sous-zone $z)"
      priorite: P1
      jeux-de-regles:
        - 4  #2XX
@@ -2350,10 +2350,10 @@ rules:
 
          
 #remplacement zone 464 en 454 (erreur initiale VerifSudoc) oct 2023 
-# ajout absence de 200$e pour éviter qu'elle ne se déclenche dans le cas de complément de titre parallèle - cf jeux SNX - juin 2024
+# ajout absence de 200$e pour Ã©viter qu'elle ne se dÃ©clenche dans le cas de complÃ©ment de titre parallÃ¨le - cf jeux SNX - juin 2024
    - id: 7640
      id-excel: 130
-     message: "Zone 510 : il faut enregistrer autant de zones 510 que de titre parallèle enregistré en sous-zone 200$d (et une zone 454 si un des titres parallèles correspond au titre original de l'oeuvre)"
+     message: "Zone 510 : il faut enregistrer autant de zones 510 que de titre parallÃ¨le enregistrÃ© en sous-zone 200$d (et une zone 454 si un des titres parallÃ¨les correspond au titre original de l'oeuvre)"
      priorite: P1
      jeux-de-regles:
        - 4  #2XX
@@ -2395,7 +2395,7 @@ rules:
 
    - id: 7650
      id-excel: 340
-     message: "Zone 600 : la notice d'autorité liée en élément d'entrée du point d'accès doit obligatoirement être de type 'Personne' (Tp) : revoir l'indexation"
+     message: "Zone 600 : la notice d'autoritÃ© liÃ©e en Ã©lÃ©ment d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'Personne' (Tp) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2421,7 +2421,7 @@ rules:
 
    - id: 7660
      id-excel: 351
-     message: "Zone 601 : la notice d'autorité liée en point d'entrée du point d'accès doit obligatoirement être de type 'Collectivité' (Tb) : revoir l'indexation"
+     message: "Zone 601 : la notice d'autoritÃ© liÃ©e en point d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'CollectivitÃ©' (Tb) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2447,7 +2447,7 @@ rules:
 
    - id: 7670
      id-excel: 359
-     message: "Zone 602 : la notice d'autorité liée en élément d'entrée du point d'accès doit obligatoirement être de type 'Nom de famille' (Ta) : revoir l'indexation"
+     message: "Zone 602 : la notice d'autoritÃ© liÃ©e en Ã©lÃ©ment d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'Nom de famille' (Ta) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2473,7 +2473,7 @@ rules:
 
    - id: 7680
      id-excel: 366
-     message: "Zone 604 : la notice d'autorité liée en élément d'entrée du point d'accès doit obligatoirement être de type 'Auteur/Titre' (Tq) : revoir l'indexation"
+     message: "Zone 604 : la notice d'autoritÃ© liÃ©e en Ã©lÃ©ment d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'Auteur/Titre' (Tq) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2498,7 +2498,7 @@ rules:
 #test ajout affichage etaiquette false sur zone 008
    - id: 7690
      id-excel: 371
-     message: "Zone 605 : la notice d'autorité liée en élément d'entrée du point d'accès doit obligatoirement être de type 'Titre uniforme' (Tu) : revoir l'indexation"
+     message: "Zone 605 : la notice d'autoritÃ© liÃ©e en Ã©lÃ©ment d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'Titre uniforme' (Tu) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2525,7 +2525,7 @@ rules:
 
    - id: 7700
      id-excel: 392
-     message: "Zone 607 : la notice d'autorité liée en élément d'entrée du point d'accès doit obligatoirement être de type 'Nom géographique' (Tg) : revoir l'indexation"
+     message: "Zone 607 : la notice d'autoritÃ© liÃ©e en Ã©lÃ©ment d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'Nom gÃ©ographique' (Tg) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2547,11 +2547,11 @@ rules:
          valeur:  'g'
          position: 2
 
-# ajout 7714 pour autoriser l'emploi des Fmesh (Tl) en zone 608 - suite màj consignes et GM du 09/07/24 / A TRANSFERER EN REGLE COMPLEXE MM ZONE EN V2 QUAND REGLE DE DEPENDANCE INCLUSE 
-# actuellement, si pls 608 dont une erronée et une correcte, l'erreur ne sera pas détectée par QM
+# ajout 7714 pour autoriser l'emploi des Fmesh (Tl) en zone 608 - suite mÃ j consignes et GM du 09/07/24 / A TRANSFERER EN REGLE COMPLEXE MM ZONE EN V2 QUAND REGLE DE DEPENDANCE INCLUSE 
+# actuellement, si pls 608 dont une erronÃ©e et une correcte, l'erreur ne sera pas dÃ©tectÃ©e par QM
    - id: 7710
      id-excel: 410
-     message: "Zone 608 : la notice d'autorité liée en élément d'entrée du point d'accès doit obligatoirement être de type 'Forme ou genre Rameau' (Tf) ou FmeSH (Tl 'publication type') : revoir l'indexation"
+     message: "Zone 608 : la notice d'autoritÃ© liÃ©e en Ã©lÃ©ment d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'Forme ou genre Rameau' (Tf) ou FmeSH (Tl 'publication type') : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2581,7 +2581,7 @@ rules:
          
    - id: 7720
      id-excel: 417
-     message: "Zone 616 : la notice d'autorité liée enregistrée en élément d'entrée du point d'accès doit obligatoirement être de type 'Nom de marque' (Tm) : revoir l'indexation"
+     message: "Zone 616 : la notice d'autoritÃ© liÃ©e enregistrÃ©e en Ã©lÃ©ment d'entrÃ©e du point d'accÃ¨s doit obligatoirement Ãªtre de type 'Nom de marque' (Tm) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 2  #6XX
@@ -2606,7 +2606,7 @@ rules:
 
    - id: 7730
      id-excel: 409
-     message: "Zone 106 : puisque la mention 'Livres en gros caractères' est déclarée en zone d'indexation 608, la sous-zone 106$a peut être précisée (valeur 'd'). Voir autorité en zone 608"
+     message: "Zone 106 : puisque la mention 'Livres en gros caractÃ¨res' est dÃ©clarÃ©e en zone d'indexation 608, la sous-zone 106$a peut Ãªtre prÃ©cisÃ©e (valeur 'd'). Voir autoritÃ© en zone 608"
      priorite: P2
      jeux-de-regles:
        - 1  #1XX
@@ -2642,15 +2642,15 @@ rules:
          affichage-etiquette: false
          type-de-verification:    CONTIENT
          chaines-caracteres:
-           - chaine-caracteres:    'gros caractères'
+           - chaine-caracteres:    'gros caractÃ¨res'
 
  
    - id: 7740
      id-excel: 120
-     message: "Zone 104 : puisque la notice contient des données translittérées (présence de 200$7), la valeur attendue en sous-zone $c ne doit pas être 'y'"
+     message: "Zone 104 : puisque la notice contient des donnÃ©es translittÃ©rÃ©es (prÃ©sence de 200$7), la valeur attendue en sous-zone $c ne doit pas Ãªtre 'y'"
      priorite: P1
      jeux-de-regles:
-       - 5  #translittération
+       - 5  #translittÃ©ration
        - 1 #1XX
      regles:
        - id: 7741
@@ -2676,10 +2676,10 @@ rules:
 
    - id: 7750
      id-excel: 118
-     message: "Zone 200 : la zone n'est répétable que dans le cas de données translittérées (présence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 200"
+     message: "Zone 200 : la zone n'est rÃ©pÃ©table que dans le cas de donnÃ©es translittÃ©rÃ©es (prÃ©sence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 200"
      priorite: P1
      jeux-de-regles:
-       - 5  #translittération
+       - 5  #translittÃ©ration
        - 4 #2XX
      regles:
        - id: 7751
@@ -2697,7 +2697,7 @@ rules:
 
    - id: 7760
      id-excel: 39
-     message: "Zone 101 : les codes de langue enregistrés en 101$a et en 101$c sont identiques. Si la ressource est bien dans la langue originale de l'oeuvre (indicateur 1 = '0'), la 101$c n'a pas lieu d'être"
+     message: "Zone 101 : les codes de langue enregistrÃ©s en 101$a et en 101$c sont identiques. Si la ressource est bien dans la langue originale de l'oeuvre (indicateur 1 = '0'), la 101$c n'a pas lieu d'Ãªtre"
      priorite: P1
      jeux-de-regles:
        - 1 #1XX
@@ -2752,7 +2752,7 @@ rules:
 
    - id: 7770
      id-excel: 39
-     message: "Zone 101 : les codes de langue enregistrés en 101$a et en 101$c sont identiques. Si la ressource est bien une traduction (indicateur 1 = '1'), la langue originale enregistrée en $c doit être différente de la langue du texte enregistrée en $a"
+     message: "Zone 101 : les codes de langue enregistrÃ©s en 101$a et en 101$c sont identiques. Si la ressource est bien une traduction (indicateur 1 = '1'), la langue originale enregistrÃ©e en $c doit Ãªtre diffÃ©rente de la langue du texte enregistrÃ©e en $a"
      priorite: P1
      jeux-de-regles:
        - 1 #1XX
@@ -2807,10 +2807,10 @@ rules:
 
    - id: 7780
      id-excel: 140
-     message: "Zone 205 : la zone n'est répétable que dans le cas de données translittérées (présence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 205"
+     message: "Zone 205 : la zone n'est rÃ©pÃ©table que dans le cas de donnÃ©es translittÃ©rÃ©es (prÃ©sence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 205"
      priorite: P1
      jeux-de-regles:
-       - 5  #translittération
+       - 5  #translittÃ©ration
        - 4 #2XX
      regles:
        - id: 7781
@@ -2828,10 +2828,10 @@ rules:
 
    - id: 7790
      id-excel: 150
-     message: "Zone 207 : la zone n'est répétable que dans le cas de données translittérées (présence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 207"
+     message: "Zone 207 : la zone n'est rÃ©pÃ©table que dans le cas de donnÃ©es translittÃ©rÃ©es (prÃ©sence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 207"
      priorite: P1
      jeux-de-regles:
-       - 5  #translittération
+       - 5  #translittÃ©ration
        - 4 #2XX
      regles:
        - id: 7791
@@ -2849,10 +2849,10 @@ rules:
 
    - id: 7800
      id-excel: 154
-     message: "Zone 208 : la zone n'est répétable que dans le cas de données translittérées (présence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 208"
+     message: "Zone 208 : la zone n'est rÃ©pÃ©table que dans le cas de donnÃ©es translittÃ©rÃ©es (prÃ©sence de sous-zone $6/$7). Ajouter les sous-zones $6/$7 ou ne conserver qu'une seule zone 208"
      priorite: P1
      jeux-de-regles:
-       - 5  #translittération
+       - 5  #translittÃ©ration
        - 4 #2XX
      regles:
        - id: 7801
@@ -2870,7 +2870,7 @@ rules:
 
    - id: 7810
      id-excel: 719
-     message: "Zone 500 : la notice d'autorité liée en sous-zone $3 doit obligatoirement être de type 'Titre uniforme' (Tu) : revoir l'indexation"
+     message: "Zone 500 : la notice d'autoritÃ© liÃ©e en sous-zone $3 doit obligatoirement Ãªtre de type 'Titre uniforme' (Tu) : revoir l'indexation"
      priorite: P1
      jeux-de-regles:
        - 3  #liens
@@ -2893,10 +2893,10 @@ rules:
          affichage-etiquette: false
 
 
-#7820 : réciproque de la 7300
+#7820 : rÃ©ciproque de la 7300
    - id:         7820
      id-excel:    722
-     message:     "Zone 102 : puisqu'un lieu a été renseigné en sous-zone 214$a, la sous-zone 102$a peut être précisée avec un pays de publication (hors code pays 'XX')"
+     message:     "Zone 102 : puisqu'un lieu a Ã©tÃ© renseignÃ© en sous-zone 214$a, la sous-zone 102$a peut Ãªtre prÃ©cisÃ©e avec un pays de publication (hors code pays 'XX')"
      priorite:    P1
      jeux-de-regles:
      - 1  #1XX
@@ -2931,10 +2931,10 @@ rules:
          operateur-booleen: ET
 
 
-#7820 : réciproque BIS de la 7300
+#7820 : rÃ©ciproque BIS de la 7300
    - id:         7830
      id-excel:    721
-     message:     "Zone 102 : puisqu'un lieu a été renseigné en sous-zone 214$a, une sous-zone 102$a peut être créée, mentionnant le code du pays de publication"
+     message:     "Zone 102 : puisqu'un lieu a Ã©tÃ© renseignÃ© en sous-zone 214$a, une sous-zone 102$a peut Ãªtre crÃ©Ã©e, mentionnant le code du pays de publication"
      priorite:    P1
      jeux-de-regles:
        - 1  #1XX
@@ -2962,7 +2962,7 @@ rules:
 #modif 7840 : exclusion des K dans type-doc - dde ORX juillet 2023
    - id: 7840
      id-excel: 198
-     message: "Zone 225 : puisqu'une mention de collection est déclarée (indicateur 1 = 0), une zone 410 (avec lien à la notice de collection en sous-zone $0) est obligatoire"
+     message: "Zone 225 : puisqu'une mention de collection est dÃ©clarÃ©e (indicateur 1 = 0), une zone 410 (avec lien Ã  la notice de collection en sous-zone $0) est obligatoire"
      priorite: P1
      jeux-de-regles:
        - 3  #liens$0/$3
@@ -3002,7 +3002,7 @@ rules:
 
    - id: 7850
      id-excel: 199
-     message: "Zone 225 : puisqu'une mention de collection est déclarée (indicateur 1 = 0), la zone 410 doit obligatoirement comporter un lien à la notice de collection dans une sous-zone $0"
+     message: "Zone 225 : puisqu'une mention de collection est dÃ©clarÃ©e (indicateur 1 = 0), la zone 410 doit obligatoirement comporter un lien Ã  la notice de collection dans une sous-zone $0"
      priorite: P1
      jeux-de-regles:
        - 3  #liens$0/$3
@@ -3036,7 +3036,7 @@ rules:
 
    - id: 7860
      id-excel: 200
-     message: "Zone 225 : puisqu'une mention de collection est déclarée (indicateur 1 = 2), la zone 410 doit obligatoirement comporter un lien à la notice de collection dans une sous-zone $0"
+     message: "Zone 225 : puisqu'une mention de collection est dÃ©clarÃ©e (indicateur 1 = 2), la zone 410 doit obligatoirement comporter un lien Ã  la notice de collection dans une sous-zone $0"
      priorite: P1
      jeux-de-regles:
        - 3  #liens$0/$3
@@ -3069,7 +3069,7 @@ rules:
 #modif  7870 : exclusion des K dans type-doc - dde ORX juillet 2023
    - id: 7870
      id-excel: 202
-     message: "Zone 225 : puisque une mention de collection est déclarée (indicateur 1 = 2), une zone 410 (avec lien à la notice de collection) est obligatoire"
+     message: "Zone 225 : puisque une mention de collection est dÃ©clarÃ©e (indicateur 1 = 2), une zone 410 (avec lien Ã  la notice de collection) est obligatoire"
      priorite: P1
      jeux-de-regles:
        - 3  #liens$0/$3
@@ -3106,10 +3106,10 @@ rules:
          valeur: '2'
          operateur-booleen: ET
 
-#rajout critère de présence de zone 530 dans notice de collection liée en zone 410$0 suite ticket Abesstp juillet 2024 (7884/7885)
+#rajout critÃ¨re de prÃ©sence de zone 530 dans notice de collection liÃ©e en zone 410$0 suite ticket Abesstp juillet 2024 (7884/7885)
    - id: 7880
      id-excel: 722
-     message: "Zone 225 : incohérence entre l'indicateur 1 = 1 et la présence d'un lien vers une notice de collection enregistré en sous-zone 410$0. Modifier la valeur de l'indicateur 1 en '0' ou '2' de la zone 225"
+     message: "Zone 225 : incohÃ©rence entre l'indicateur 1 = 1 et la prÃ©sence d'un lien vers une notice de collection enregistrÃ© en sous-zone 410$0. Modifier la valeur de l'indicateur 1 en '0' ou '2' de la zone 225"
      priorite: P1
      jeux-de-regles:
        - 3  #liens$0/$3
@@ -3144,10 +3144,10 @@ rules:
          presence: true
 
 
-#annule et replace la règle 300 (ajout de condition de présence de 183$a ceb/czz)
+#annule et replace la rÃ¨gle 300 (ajout de condition de prÃ©sence de 183$a ceb/czz)
    - id: 7890
      id-excel: 191
-     message: "Document multimédia multisupport : plusieurs zones 215 doivent être enregistrées (il doit y avoir autant de zones 215 que de types de support constituant le document)"
+     message: "Document multimÃ©dia multisupport : plusieurs zones 215 doivent Ãªtre enregistrÃ©es (il doit y avoir autant de zones 215 que de types de support constituant le document)"
      priorite: P1
      type-doc:
        - Z
@@ -3197,7 +3197,7 @@ rules:
 
    - id: 7900
      id-excel: 723
-     message: "Zones 60X : le document ne comporte aucune zone d'indexation sujet/genre-forme. Vérifiez s'il pourrait être enrichi par une ou plusieurs zones d'indexation 60X"
+     message: "Zones 60X : le document ne comporte aucune zone d'indexation sujet/genre-forme. VÃ©rifiez s'il pourrait Ãªtre enrichi par une ou plusieurs zones d'indexation 60X"
      priorite: P2
      jeux-de-regles:
        - 2  #6XX
@@ -3257,7 +3257,7 @@ rules:
 
    - id: 7910
      id-excel: 724
-     message: "Si la ressource décrite est une feuille de carte appartenant à une série, alors la relation entre la feuille et la série dont elle fait partie est à enregistrer en zone 461, et non en 410"
+     message: "Si la ressource dÃ©crite est une feuille de carte appartenant Ã  une sÃ©rie, alors la relation entre la feuille et la sÃ©rie dont elle fait partie est Ã  enregistrer en zone 461, et non en 410"
      priorite: P2
      type-doc:
        -    K
@@ -3285,7 +3285,7 @@ rules:
 
    - id: 7920
      id-excel: 724
-     message: "Si la ressource décrite est une feuille de carte appartenant à une série, alors la relation entre la feuille et la série dont elle fait partie est à enregistrer en zone 461, et non en 410"
+     message: "Si la ressource dÃ©crite est une feuille de carte appartenant Ã  une sÃ©rie, alors la relation entre la feuille et la sÃ©rie dont elle fait partie est Ã  enregistrer en zone 461, et non en 410"
      priorite: P2
      type-doc:
        -    K
@@ -3313,7 +3313,7 @@ rules:
 
    - id: 7930
      id-excel: 725
-     message: "Si la ressource décrite est une carte appartenant à une collection éditoriale, alors la relation entre la carte et la collection dont elle fait partie est à enregistrer en zone 410, et non en 461"
+     message: "Si la ressource dÃ©crite est une carte appartenant Ã  une collection Ã©ditoriale, alors la relation entre la carte et la collection dont elle fait partie est Ã  enregistrer en zone 410, et non en 461"
      priorite: P2
      type-doc:
        -    K
@@ -3341,7 +3341,7 @@ rules:
 
    - id: 7940
      id-excel: 725
-     message: "Si la ressource décrite est une carte appartenant à une collection éditoriale, alors la relation entre la carte et la collection dont elle fait partie est à enregistrer en zone 410, et non en 461"
+     message: "Si la ressource dÃ©crite est une carte appartenant Ã  une collection Ã©ditoriale, alors la relation entre la carte et la collection dont elle fait partie est Ã  enregistrer en zone 410, et non en 461"
      priorite: P2
      type-doc:
        -    K
@@ -3369,7 +3369,7 @@ rules:
 
    - id: 7950
      id-excel: 726
-     message: "Puisqu'une mention de collection est déclarée (indicateur 1 = 0), une zone avec lien à la notice de collection en sous-zone $0 est obligatoire : si la ressource décrite est une feuille de carte appartenant à une série, alors une relation entre la feuille et la série dont elle fait partie est à enregistrer en zone 461 ; si la ressource décrite est une carte appartenant à une collection éditoriale, alors une relation entre la carte et la collection dont elle fait partie est à enregistrer en zone 410"
+     message: "Puisqu'une mention de collection est dÃ©clarÃ©e (indicateur 1 = 0), une zone avec lien Ã  la notice de collection en sous-zone $0 est obligatoire : si la ressource dÃ©crite est une feuille de carte appartenant Ã  une sÃ©rie, alors une relation entre la feuille et la sÃ©rie dont elle fait partie est Ã  enregistrer en zone 461 ; si la ressource dÃ©crite est une carte appartenant Ã  une collection Ã©ditoriale, alors une relation entre la carte et la collection dont elle fait partie est Ã  enregistrer en zone 410"
      priorite: P1
      type-doc:
        -    K
@@ -3397,7 +3397,7 @@ rules:
 
    - id: 7960
      id-excel: 726
-     message: "Puisqu'une mention de collection est déclarée (indicateur 1 = 2), une zone avec lien à la notice de collection en sous-zone $0 est obligatoire : si la ressource décrite est une feuille de carte appartenant à une série, alors une relation entre la feuille et la série dont elle fait partie est à enregistrer en zone 461 ; si la ressource décrite est une carte appartenant à une collection éditoriale, alors une relation entre la carte et la collection dont elle fait partie est à enregistrer en zone 410"
+     message: "Puisqu'une mention de collection est dÃ©clarÃ©e (indicateur 1 = 2), une zone avec lien Ã  la notice de collection en sous-zone $0 est obligatoire : si la ressource dÃ©crite est une feuille de carte appartenant Ã  une sÃ©rie, alors une relation entre la feuille et la sÃ©rie dont elle fait partie est Ã  enregistrer en zone 461 ; si la ressource dÃ©crite est une carte appartenant Ã  une collection Ã©ditoriale, alors une relation entre la carte et la collection dont elle fait partie est Ã  enregistrer en zone 410"
      priorite: P1
      type-doc:
        -    K
@@ -3423,11 +3423,11 @@ rules:
          operateur-booleen: ET
 
 
-#7150 : complément de la règle github 25640 (inclusion des ressources continues électroniques)
-# sept 2025 : suppression de la condition exclusion de la $5 suite évolution exclusion des données locales
+#7150 : complÃ©ment de la rÃ¨gle github 25640 (inclusion des ressources continues Ã©lectroniques)
+# sept 2025 : suppression de la condition exclusion de la $5 suite Ã©volution exclusion des donnÃ©es locales
    - id:         7970
      id-excel:    509
-     message:     "Zone 856 : puisque la ressource continue décrite n'est pas électronique, cette zone doit être supprimée"
+     message:     "Zone 856 : puisque la ressource continue dÃ©crite n'est pas Ã©lectronique, cette zone doit Ãªtre supprimÃ©e"
      priorite:    P1
      type-doc:
      -    BD
@@ -3450,12 +3450,12 @@ rules:
 #         presence: false
 #         operateur-booleen: ET
 
-#remplace l'ancienne règle 1101 (comparaison de dates). Activée le 09/10/23 suite ticket.
-#ajout sous-règle 7983 sur absence nécéssaire de X dans 100$A (sinon, forcément pas les mêmes !) - suite discussion SNX nov 2023
-#annulée et remplacée par la 9060 pour taper sur la 100$a pos. 9-12 directement (et pas sur la 100$A)
+#remplace l'ancienne rÃ¨gle 1101 (comparaison de dates). ActivÃ©e le 09/10/23 suite ticket.
+#ajout sous-rÃ¨gle 7983 sur absence nÃ©cÃ©ssaire de X dans 100$A (sinon, forcÃ©ment pas les mÃªmes !) - suite discussion SNX nov 2023
+#annulÃ©e et remplacÃ©e par la 9060 pour taper sur la 100$a pos. 9-12 directement (et pas sur la 100$A)
 #   - id:         7980
 #     id-excel:    190
-#     message:     "Zone 214 : la date enregistrée en sous-zone $d doit correspondre à celle indiquée en sous-zone 100$a (Valeur 'Date la plus ancienne' dans l'onglet 'Générales')"
+#     message:     "Zone 214 : la date enregistrÃ©e en sous-zone $d doit correspondre Ã  celle indiquÃ©e en sous-zone 100$a (Valeur 'Date la plus ancienne' dans l'onglet 'GÃ©nÃ©rales')"
 #     priorite:    P1
 #     jeux-de-regles:
 #     - 6 #dates
@@ -3486,7 +3486,7 @@ rules:
 
    - id:         7990
      id-excel:    56
-     message:     "Travaux universitaires (document originel) : l'indexation Forme-Genre 'Thèses et écrits académiques' (ppn 027253139) est obligatoire en zone 608"
+     message:     "Travaux universitaires (document originel) : l'indexation Forme-Genre 'ThÃ¨ses et Ã©crits acadÃ©miques' (ppn 027253139) est obligatoire en zone 608"
      priorite:    P1
      type-these:
      - SOUTENANCE
@@ -3511,13 +3511,13 @@ rules:
          souszone: 'a'
          type-de-verification: NECONTIENTPAS
          chaines-caracteres:
-           - chaine-caracteres:    "Thèses et écrits académiques"
+           - chaine-caracteres:    "ThÃ¨ses et Ã©crits acadÃ©miques"
          operateur-booleen: ET
 
 
    - id:         8000
      id-excel:    728
-     message:     "Zone 7X0 : puisqu'une mention de responsabilité a été enregistrée en 200$f ou en 200$g, un point d'accès autorisé pourrait être créé en 7X0, avec un lien à la notice d'autorité"
+     message:     "Zone 7X0 : puisqu'une mention de responsabilitÃ© a Ã©tÃ© enregistrÃ©e en 200$f ou en 200$g, un point d'accÃ¨s autorisÃ© pourrait Ãªtre crÃ©Ã© en 7X0, avec un lien Ã  la notice d'autoritÃ©"
      priorite:    P2
      jeux-de-regles:
      - 7  #7XX
@@ -3551,10 +3551,10 @@ rules:
          operateur-booleen: ET
 
 
-#réciproque de la règle 8000 
+#rÃ©ciproque de la rÃ¨gle 8000 
    - id:         8010
      id-excel:    728
-     message:     "Zone 200 : puisqu'un point d'accès autorisé a été enregistré en 7X0, une mention de responsabilité pourrait peut-être être enregistrée en 200$f et/ou 200$g"
+     message:     "Zone 200 : puisqu'un point d'accÃ¨s autorisÃ© a Ã©tÃ© enregistrÃ© en 7X0, une mention de responsabilitÃ© pourrait peut-Ãªtre Ãªtre enregistrÃ©e en 200$f et/ou 200$g"
      priorite:    P2
      jeux-de-regles:
      - 7  #7XX
@@ -3590,7 +3590,7 @@ rules:
 
    - id: 8020
      id-excel: 72
-     message: "Zone 608 : puisqu'il est indiqué que la ressource comporte des caractères en braille en sous-zone 106$a, une indexation à la forme (Livres en braille) peut être précisée en zone 608"
+     message: "Zone 608 : puisqu'il est indiquÃ© que la ressource comporte des caractÃ¨res en braille en sous-zone 106$a, une indexation Ã  la forme (Livres en braille) peut Ãªtre prÃ©cisÃ©e en zone 608"
      priorite: P2
      jeux-de-regles:
        - 1  #1XX
@@ -3618,7 +3618,7 @@ rules:
 
    - id: 8030
      id-excel: 73
-     message: "Zone 608 : puisqu'il est indiqué que la ressource est imprimée en gros caractères en sous-zone 106$a, une indexation à la forme (Livres en gros caractères) peut être précisée en zone 608"
+     message: "Zone 608 : puisqu'il est indiquÃ© que la ressource est imprimÃ©e en gros caractÃ¨res en sous-zone 106$a, une indexation Ã  la forme (Livres en gros caractÃ¨res) peut Ãªtre prÃ©cisÃ©e en zone 608"
      priorite: P2
      jeux-de-regles:
        - 1  #1XX
@@ -3647,7 +3647,7 @@ rules:
 
    - id: 8040
      id-excel: 110
-     message: "Microforme : puisque le type de médiation déclaré est 'Microforme' (valeur 'h' en 182$c), une zone 130 pourrait compléter la description de la ressource"
+     message: "Microforme : puisque le type de mÃ©diation dÃ©clarÃ© est 'Microforme' (valeur 'h' en 182$c), une zone 130 pourrait complÃ©ter la description de la ressource"
      priorite: P2
      jeux-de-regles:
        - 1  #1XX
@@ -3674,7 +3674,7 @@ rules:
 
    - id: 8050
      id-excel: 111
-     message: "Zone 130 :  si le type de médiation de la ressource décrite est effectivement 'Microforme', la valeur 'h' en 182$c est attendue ; si ce n'est pas le cas, la zone 130 doit être supprimée"
+     message: "Zone 130 :  si le type de mÃ©diation de la ressource dÃ©crite est effectivement 'Microforme', la valeur 'h' en 182$c est attendue ; si ce n'est pas le cas, la zone 130 doit Ãªtre supprimÃ©e"
      priorite: P1
      jeux-de-regles:
        - 1  #1XX
@@ -3701,7 +3701,7 @@ rules:
 #REGLE DESACTIVEE EN ATTENTE DE DVPT DE REGLE NB SS ZONE POUR AJOUTER CONDITION PRESENCE DE PLS 200$a - janv 2024
    # - id: 8060
    #   id-excel: 123 
-   #   message: "Zone 464 : il faut enregistrer autant de zones 464 avec sous-zone $t que de titres enregistrés en sous-zone 200$a"
+   #   message: "Zone 464 : il faut enregistrer autant de zones 464 avec sous-zone $t que de titres enregistrÃ©s en sous-zone 200$a"
    #   priorite: P1
    #   jeux-de-regles:
    #     - 4  #2XX
@@ -3738,10 +3738,10 @@ rules:
    #       souszonecible:   t
    #       operateur-booleen: ET
 
-#règle 8070 désactivée - attente création règle "générique" qui proterait sur l'ensemble d'1 bloc - janv 2024
+#rÃ¨gle 8070 dÃ©sactivÃ©e - attente crÃ©ation rÃ¨gle "gÃ©nÃ©rique" qui proterait sur l'ensemble d'1 bloc - janv 2024
    # - id: 8070
    #   id-excel: 505
-   #   message: "Zones 7XX : dans une ressource de type carte, un accès auteur avec un code fonction '180' en sous-zone $4 est attendu pour désigner le(s) cartographe(s) ; utilisez les codes fonction '350' (graveur) ou '410' (dessinateur) dans le cas de cartes anciennes"
+   #   message: "Zones 7XX : dans une ressource de type carte, un accÃ¨s auteur avec un code fonction '180' en sous-zone $4 est attendu pour dÃ©signer le(s) cartographe(s) ; utilisez les codes fonction '350' (graveur) ou '410' (dessinateur) dans le cas de cartes anciennes"
    #   priorite: P2
    #   type-doc:
    #     - K
@@ -3857,12 +3857,12 @@ rules:
    #       operateur-booleen: ET
 
 
-# règle 8080 créée juin 2024 en remplacement de la 543 pour éviter qu'elle ne s'enclenche pour les thèses originelles.
-# ajout du critère de date en 100$A > 1980 pour éviter qu'elle ne s'enclenche pour des éditions antérieures
-# test remontée étqiuette attrbut affaichage-etiquette 02/09/25
+# rÃ¨gle 8080 crÃ©Ã©e juin 2024 en remplacement de la 543 pour Ã©viter qu'elle ne s'enclenche pour les thÃ¨ses originelles.
+# ajout du critÃ¨re de date en 100$A > 1980 pour Ã©viter qu'elle ne s'enclenche pour des Ã©ditions antÃ©rieures
+# test remontÃ©e Ã©tqiuette attrbut affaichage-etiquette 02/09/25
    - id:         8080
      id-excel:    729
-     message:     "Si la ressource décrite est identifiée par un EAN, sa transcription dans la notice est obligatoire dans une zone 073"
+     message:     "Si la ressource dÃ©crite est identifiÃ©e par un EAN, sa transcription dans la notice est obligatoire dans une zone 073"
      priorite:    P2
      jeux-de-regles:
        - 9  #Identifiants
@@ -3909,10 +3909,10 @@ rules:
              chaine-caracteres:    '2'
          operateur-booleen: ET
 
-#24/09/24 : règle créée en remplacement de l'ancienne 541 pour limiter le bruit généré par l'absence quasi systématique de la zone 676 - pls réclamations du réseau à ce propos
+#24/09/24 : rÃ¨gle crÃ©Ã©e en remplacement de l'ancienne 541 pour limiter le bruit gÃ©nÃ©rÃ© par l'absence quasi systÃ©matique de la zone 676 - pls rÃ©clamations du rÃ©seau Ã  ce propos
    - id:         8090
      id-excel:   727
-     message:     "Zone 676 : puisqu'aucune indexation matière n'est enregistrée, une classification décimale Dewey pourrait être enregistrée dans une zone 676 : elle apporterait des précisions sur la discipline couverte par le document décrit"
+     message:     "Zone 676 : puisqu'aucune indexation matiÃ¨re n'est enregistrÃ©e, une classification dÃ©cimale Dewey pourrait Ãªtre enregistrÃ©e dans une zone 676 : elle apporterait des prÃ©cisions sur la discipline couverte par le document dÃ©crit"
      priorite:    P2
      jeux-de-regles:
        - 2 #6XX
@@ -3971,12 +3971,12 @@ rules:
          operateur-booleen: ET
 
 
-#AFE - 06/03/2025 - règle ajoutée dans le cadre de la couverture des vérifications rétroconversions
+#AFE - 06/03/2025 - rÃ¨gle ajoutÃ©e dans le cadre de la couverture des vÃ©rifications rÃ©troconversions
    - id:         9000
-     message:     "La lettre enregistrée en sous-zone 182$c doit être strictement identique à la première lettre du code enregistré en sous-zone 183$a"
+     message:     "La lettre enregistrÃ©e en sous-zone 182$c doit Ãªtre strictement identique Ã  la premiÃ¨re lettre du code enregistrÃ© en sous-zone 183$a"
      priorite:    P1
      jeux-de-regles:
-     - 1 #données codées
+     - 1 #donnÃ©es codÃ©es
      regles:
        - id: 9001
          type: nombrezone
@@ -4002,10 +4002,10 @@ rules:
          operateur-booleen: ET
 
 
-#AFE - 06/03/2025 - règle ajoutée dans le cadre de la couverture des vérifications rétroconversions
-#duplication de la règle 7982 en cas de zone 210 au lieu de 214
+#AFE - 06/03/2025 - rÃ¨gle ajoutÃ©e dans le cadre de la couverture des vÃ©rifications rÃ©troconversions
+#duplication de la rÃ¨gle 7982 en cas de zone 210 au lieu de 214
    - id:         9010
-     message:     "Zone 210 : la date enregistrée en sous-zone $d doit correspondre à celle indiquée en sous-zone 100$a (Valeur 'Date la plus ancienne' dans l'onglet 'Générales')"
+     message:     "Zone 210 : la date enregistrÃ©e en sous-zone $d doit correspondre Ã  celle indiquÃ©e en sous-zone 100$a (Valeur 'Date la plus ancienne' dans l'onglet 'GÃ©nÃ©rales')"
      priorite:    P1
      jeux-de-regles:
      - 6 #dates
@@ -4034,9 +4034,9 @@ rules:
          operateur-booleen: ET
 
 
-  #réciproque règle 7130 - 06/03/2025 - AFE       
+  #rÃ©ciproque rÃ¨gle 7130 - 06/03/2025 - AFE       
    - id: 9020
-     message: "La notice ne comporte aucune zone dédiée à la mention de publication : enregistrer une zone 214"
+     message: "La notice ne comporte aucune zone dÃ©diÃ©e Ã  la mention de publication : enregistrer une zone 214"
      priorite: P1
      type-doc:
        -  A
@@ -4063,9 +4063,9 @@ rules:
          operateur-booleen: ET
 
 
- #AFE - 06/03/2025 - règle ajoutée dans le cadre de la couverture des vérifications rétroconversions      
+ #AFE - 06/03/2025 - rÃ¨gle ajoutÃ©e dans le cadre de la couverture des vÃ©rifications rÃ©troconversions      
    - id: 9030
-     message: "Partie composante : aucune zone dédiée à la mention de publication n'est attendue. Supprimer toutes les zones 210 et 214"
+     message: "Partie composante : aucune zone dÃ©diÃ©e Ã  la mention de publication n'est attendue. Supprimer toutes les zones 210 et 214"
      priorite: P1
      type-doc:
        -  PC
@@ -4081,9 +4081,9 @@ rules:
          operateur-booleen: OU
 
 
- #AFE - 06/03/2025 - règle ajoutée dans le cadre de la couverture des vérifications rétroconversions      
+ #AFE - 06/03/2025 - rÃ¨gle ajoutÃ©e dans le cadre de la couverture des vÃ©rifications rÃ©troconversions      
    - id: 9040
-     message: "Livre ancien : la présence d'une zone 620, permettant de mieux identifier un lieu de publication, est fortement recommandée dans le Sudoc"
+     message: "Livre ancien : la prÃ©sence d'une zone 620, permettant de mieux identifier un lieu de publication, est fortement recommandÃ©e dans le Sudoc"
      priorite: P2
      jeux-de-regles:
        - 2  #6XX
@@ -4107,11 +4107,11 @@ rules:
          affichage-etiquette: false
          operateur-booleen: OU
 
-#test évolution règle comparaison contenu sous-zone - sept 2025 - ppn 090389352
-#activée été 2026
+#test Ã©volution rÃ¨gle comparaison contenu sous-zone - sept 2025 - ppn 090389352
+#activÃ©e Ã©tÃ© 2026
    - id: 9050
      id-excel: 207
-     message: "RULE TEST Zone 225 : puisque la forme du titre est déclarée 'différente' de celle de l'autorité (indicateur 1=0), le titre enregistré en sous-zone $a doit être différent de celui enregistré en 410."
+     message: "RULE TEST Zone 225 : puisque la forme du titre est dÃ©clarÃ©e 'diffÃ©rente' de celle de l'autoritÃ© (indicateur 1=0), le titre enregistrÃ© en sous-zone $a doit Ãªtre diffÃ©rent de celui enregistrÃ© en 410."
      priorite: P1
      jeux-de-regles:
        - 3 #liens
@@ -4148,13 +4148,13 @@ rules:
          operateur-booleen: ET
 
 
-#test évolution règle comparaison contenu sous-zone - sept 2025 - ppn 090389352
-# annule et remplace la 7980 pour éviter de taper sur la 100$A en affichage erreur, en reprenant toutefois la condition d'absence de X dans la date.
-# suppression de la condition sur valeur indicateur : couvre donc les règles excel 189 ET 190
-#activée été 2026
+#test Ã©volution rÃ¨gle comparaison contenu sous-zone - sept 2025 - ppn 090389352
+# annule et remplace la 7980 pour Ã©viter de taper sur la 100$A en affichage erreur, en reprenant toutefois la condition d'absence de X dans la date.
+# suppression de la condition sur valeur indicateur : couvre donc les rÃ¨gles excel 189 ET 190
+#activÃ©e Ã©tÃ© 2026
    - id: 9060
      id-excel: 189
-     message: "Zone 214 : la date enregistrée en sous-zone $d doit correspondre à celle indiquée en sous-zone 100$a (Valeur 'Date la plus ancienne' dans l'onglet 'Générales')"
+     message: "Zone 214 : la date enregistrÃ©e en sous-zone $d doit correspondre Ã  celle indiquÃ©e en sous-zone 100$a (Valeur 'Date la plus ancienne' dans l'onglet 'GÃ©nÃ©rales')"
      priorite: P1
      jeux-de-regles:
        - 1 #1XX
@@ -4195,13 +4195,13 @@ rules:
            - chaine-caracteres:    "X"
          operateur-booleen: ET
 
-#test évolution règle comparaison contenu sous-zone - sept 2025 - ppn 090389352
-# remplace la 9000 > à désactiver à la prochaine PR !
-# rétroconversions !
-#activée été 2026
+#test Ã©volution rÃ¨gle comparaison contenu sous-zone - sept 2025 - ppn 090389352
+# remplace la 9000 > Ã  dÃ©sactiver Ã  la prochaine PR !
+# rÃ©troconversions !
+#activÃ©e Ã©tÃ© 2026
    - id: 9070
      id-excel: 733
-     message: "La première lettre enregistrée en sous-zone 182$c doit être identique à celle enregistrée en sous-zone 183$a."
+     message: "La premiÃ¨re lettre enregistrÃ©e en sous-zone 182$c doit Ãªtre identique Ã  celle enregistrÃ©e en sous-zone 183$a."
      priorite: P1
      jeux-de-regles:
        - 1 #1XX
@@ -4228,10 +4228,10 @@ rules:
          operateur-booleen: ET
 
 
-#test évolution règle comparaison contenu sous-zone - sept 2025 - ppn 090389352 - remplace la 1201 initiale
+#test Ã©volution rÃ¨gle comparaison contenu sous-zone - sept 2025 - ppn 090389352 - remplace la 1201 initiale
    - id: 9080
      id-excel: 121
-     message: "Zone 200 : le code d'écriture de catalogage indiqué en première sous-zone $7 ne correspond pas à celui indiqué en sous-zone 104$d. Corriger l'une ou l'autre de ces sous-zones pour rendre les données cohérentes"
+     message: "Zone 200 : le code d'Ã©criture de catalogage indiquÃ© en premiÃ¨re sous-zone $7 ne correspond pas Ã  celui indiquÃ© en sous-zone 104$d. Corriger l'une ou l'autre de ces sous-zones pour rendre les donnÃ©es cohÃ©rentes"
      priorite: P1
      jeux-de-regles:
        - 1 #1XX
@@ -4278,10 +4278,10 @@ rules:
 #                  comparateur: DIFFERENT
 #              operateur: OU
 
-# #test position -1 dans dépendance juillet 2026 à supprimer après recette
+# #test position -1 dans dÃ©pendance juillet 2026 Ã  supprimer aprÃ¨s recette
 #    - id: 10000
 #      id-excel: 
-#      message: "TEST SOA-181 : la derniere 606$3 doit pointer vers une autorite dont 106$b différent de 1."
+#      message: "TEST SOA-181 : la derniere 606$3 doit pointer vers une autorite dont 106$b diffÃ©rent de 1."
 #      priorite: P1
 #      regles:
 #        - id: 10001
@@ -4302,11 +4302,11 @@ rules:
 #          chaines-caracteres:
 #            - chaine-caracteres: "1"
 
-#test position >1 dans dépendance à conserver si OK et à décliner pour toutes les 6XX juillet 2026
-#activée été 2026
+#test position >1 dans dÃ©pendance Ã  conserver si OK et Ã  dÃ©cliner pour toutes les 6XX juillet 2026
+#activÃ©e Ã©tÃ© 2026
    - id: 10010
      id-excel: 736
-     message: "Zone 606 : une autorité a été enregistrée en subdivision d'une chaîne d'indexation 606 alors qu'elle ne peut s'employer qu'en tant qu'élément initial (tête de vedette) (A106$b=1)"
+     message: "Zone 606 : une autoritÃ© a Ã©tÃ© enregistrÃ©e en subdivision d'une chaÃ®ne d'indexation 606 alors qu'elle ne peut s'employer qu'en tant qu'Ã©lÃ©ment initial (tÃªte de vedette) (A106$b=1)"
      priorite: P1
      regles:
        - id: 10011
@@ -4327,11 +4327,11 @@ rules:
          chaines-caracteres:
            - chaine-caracteres: "1"
 
-#test position 1 dans dépendance à conserver si OK et à décliner pour toutes les 6XX juillet 2026
-#activée été 2026
+#test position 1 dans dÃ©pendance Ã  conserver si OK et Ã  dÃ©cliner pour toutes les 6XX juillet 2026
+#activÃ©e Ã©tÃ© 2026
    - id: 10020
      id-excel: 735
-     message: "Zone 606 : une autorité a été enregistrée en élément initial (tête de vedette) d'une chaîne d'indexation 606 alors qu'elle ne peut s'employer qu'en tant que subdivision (A106$b=2)"
+     message: "Zone 606 : une autoritÃ© a Ã©tÃ© enregistrÃ©e en Ã©lÃ©ment initial (tÃªte de vedette) d'une chaÃ®ne d'indexation 606 alors qu'elle ne peut s'employer qu'en tant que subdivision (A106$b=2)"
      priorite: P1
      regles:
        - id: 10021
@@ -4354,10 +4354,10 @@ rules:
 
 
 #test position sous-zone et groupememezone juillet 2026
-#à voir si on conserve/décline à l'issue de la PR été 2026
+#Ã  voir si on conserve/dÃ©cline Ã  l'issue de la PR Ã©tÃ© 2026
    # - id: 10030
    #   id-excel: 999
-   #   message: "TEST AFE la zone 328 d'une reproduction de thèse doit toujours commencer par une sous-zone $z mentionnant 'Reproduction'"
+   #   message: "TEST AFE la zone 328 d'une reproduction de thÃ¨se doit toujours commencer par une sous-zone $z mentionnant 'Reproduction'"
    #   priorite: P1
    #   regles:
    #     - id: 10031
@@ -4390,7 +4390,7 @@ rules:
    #               chaine-caracteres: "reproduction"
    #           operateur-booleen: OU
 
-# test fonctionnel SOA-807 - position 0 sur 606$3
+# test fonctionnel SOA-807 - position 0 sur 606$3 (relance)
    - id: 990900
      id-excel: 990900
      message: "TEST FONCTIONNEL - la derniere autorite liee en 606$3 contient une zone 215$a"
